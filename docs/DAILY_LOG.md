@@ -2396,3 +2396,57 @@ Recorded the mandatory per-module teaching and documentation workflow in:
 - `docs/LEARNING_PLAN.md` (daily workflow archive checkpoint), commit `158433429a4a539813d454fc0110db2742b55cc3`.
 
 Required sequence: teach top-down; map verified source; comprehension check after teaching; write module note; update README index; append DAILY_LOG; read back and verify; then continue independent source practice/implementation/review/tests; formal Gate oral defense only when evidence is ready. Partial teaching must be labeled PARTIAL. Classroom checks never count as Gate PASS.
+
+
+## G02-M1-SOURCE-20261215 — D02 classroom archive (2026-12-15)
+
+Scope: six source-location exercises (05 split A/B), 6/6 classroom PASS. Historical answers below are summaries reconstructed from available conversation context except explicitly quoted answers. Exact older transcripts/timestamps unavailable; do not treat these as verbatim or formal Gate oral. Existing history retained. Scores technical/principle/expression.
+
+| Record | Question / method | Initial answer and correction | Retest / final |
+|---|---|---|---|
+| M1-01 | Controller request parameters, authorization, result hit | Correct main path; no hit does not guarantee 202; RequestAttribute vs RequestParam | PASS 10/9/9 |
+| M1-02 | Dispatch SETNX, quota cleanup, MQ send | Correct dedup and cleanup; confused send return with consumer receipt; corrected TTL and delivery semantics | PASS 9/9/9 |
+| M1-03 | Consumer poison message, lock before attempts, completedKey | Did not know lock-before-count rationale; completedKey is index not final state | Explained contention must not exhaust execution attempts; PASS 10/10/9 |
+| M1-04 | asyncAnalyze checkpoint hit and exception responsibilities | Did not know persistResult reason; classification responsibility incomplete; 8/7/9 | DB summary must be restored; checkpoint not necessarily lost; scheduler may need own policy; PASS 9/9/8 |
+| M1-05A | resolveContext order, double check, cross-goal reuse | Did not know reuse order or recheck rationale; 5/4/7 | own media then content then lock/recheck; mutual exclusion not enough; PASS 10/10/9 |
+| M1-05B | run parameters, budget, try-with-resources, budget exception | 7/6/8; first retest 8/8/9 confused MQ handling of budget exception | final retest below; PASS 10/10/9 |
+| M1-06 | persistResult, DB/cache, exception chain | 9/8/8; correct DB/cache, confused classification with retry decision | final retest below; PASS 9/10/9 |
+
+### M1-05B final retest (verbatim user answers)
+Q1 视频分析业务是否成功？ A: 不成功。
+Q2 RocketMQ 是否会因为这次预算超限异常而触发自动重试？ A: 不会。
+Q3 为什么业务执行失败和 MQ 消费成功可以同时成立？ A: 因为MQ 消费成功表示消费者已完成对消息的处理，包括按业务规则处理失败。但出现失败就代表业务执行失败。
+Evaluation: PASS; normal return and cleanup assumed; business failure distinct from consumption failure.
+
+### M1-06 initial answer (verbatim)
+Q1 persistResult 持久化前检查及无结果处理？
+A: 检查agentState.result() 是否为空，即是否Agent是否生成了有效的结果。没有有效结果系统会抛出错误IllegalStateException。
+Q2 setter 与 updateById 区别？
+A: 调用 mediaFileMapper.updateById()更新数据库，将AiSummary写入数据库。前者是生成AiSummary，将Agent生成的结果转换为Mrakdown格式，保存为AiSummary，后者是将生成的AiSummary保存在数据库中。
+Q3 缓存失效原因？
+A: 更新数据库后再进行缓存失效处理是为了保证数据的一致性，以免在进行结果搜索时得到缓存中的旧结果。如果省略这一步，用户可能会出现无法得到最新结果的问题。
+Q4 DB异常传播、失败Checkpoint、重试决策、结果复用？
+A: 异常被AiService.asyncAnalyze()捕捉，经过VideoAnalysisConsumer.onMessage()，由isPermanentFailure()进行判断，后由RecketMQ进行处理。
+A: AiService。
+A: VideoAnalysisConsumer.isPermanentFailure()
+A: 可以利用。
+Correction: non-null not full validity; setter changes object, toMarkdown converts; user-list cache not arbitrary search; Consumer combines classification and lock/attempt conditions; saveFailure records, not decides.
+
+### M1-06 final retest (verbatim)
+Q1 isPermanentFailure false 是否一定重试？
+A: 不一定。即使不是永久性错误，也可能因为达到最大重试次数或者其异常类型而无法重试。
+Q2 已保存有效结果Checkpoint且DB失败，重试时是否重做ASR/OCR、Agent、恢复方法、后续操作？
+A: 不需要。
+A: 不需要。
+A: checkpointService.loadResult()。
+A: 对结果进行持久化操作，关系数据库并处理缓存失效。
+Evaluation: PASS 9/10/9; classification already false, remaining conditions acquired && attempt>0 && attempt<MAX_DELIVERY_ATTEMPTS. Recovery conditional on valid checkpoint. No actual fault injection performed.
+
+### Archive evidence and next steps
+- M1 note and ARCHITECTURE.md: marker verified on remote; prior interrupted write commit SHA not yet recovered; source blob SHA recorded in note.
+- QA: 373406b5f0fd782351e0b122a67c328682ae2912
+- Debt: 04a48c71cc996efc129528088a140de0ca4a9969
+- Note index: e605d2d2f4f635c296362b43c5d438172d1b1991
+- Learning plan: 95df5f26be9246ab212376fef8000ef4411e76c3
+- Related QA-002–010; DEBT-002–006. No MASTERED/RESOLVED claim.
+- G02 A source mapping complete; B execute traced flow and correlate runtime logs/debugger NOT_RUN in this round; C N/A per GATES; D formal oral NOT_TESTED. Client progress/final delivery path pending. No business code changes or new benchmark. GATES status unchanged.
