@@ -791,3 +791,19 @@ Personal contribution:
 ```
 
 This section should become the 5-minute project deep-dive outline.
+
+
+# G02-M1-SOURCE-20261215 — G02 source-verified request flow
+HTTP POST → Controller（权限、结果命中200，否则提交）→ Dispatch（activeKey、限流、MQ）→ RocketMQ 异步边界 → Consumer（结构校验、锁、尝试次数、completedKey）→ AiService（结果Checkpoint）→ resolveContext（自身→内容级→等待内容锁后重查两级；无锁无命中抛异常）→ AgentLoop（预算作用域、Planner/Executor/Critic、结果校验和Checkpoint）→ persistResult（非空检查、Markdown、MySQL、用户列表缓存失效）→ Consumer完成状态。
+普通异常：AiService尝试saveFailure，保留预算异常类型，其余包装；Consumer综合 !permanent && acquired && attempt>0 && attempt<MAX_DELIVERY_ATTEMPTS 决定重试，重试保留activeKey并抛异常；永久/达上限路径记录失败台账、转投失败主题。预算超限单独捕获并标记BUDGET_EXHAUSTED/FAILED后正常返回（清理正常时），业务失败不等于消费失败。
+结果Checkpoint有效时可跳过ASR/OCR和Agent，重试persistResult。内容级复用重建当前userGoal，非复用旧目标。锁互斥与二次检查分别防止并发与串行重复构建。maxRounds不等于deadline；try-with-resources在Scope成功初始化后自动尝试close。缓存失效不保证强一致性。
+未验证：客户端进度/最终结果接收完整链、运行日志关联、Broker ACK配置、预算Scope底层实现、故障注入及并发一致性；不声称已测试或个人实现。
+
+源码快照（learning 分支只读核对，以下为文件 blob SHA，非 commit SHA；根路径 server/src/main/java/com/example/server/）：
+- controller/AnalysisController.java: aiAnalyze 101–114; submissionResponse 275; blob 1d706ce8737591558edda44b68dc44ac6d83c358
+- service/AnalysisDispatchService.java: submit 59起，SETNX 72，MQ 83，事件94；blob 71905acd7c14fa6317c430fc179496e89ef61708
+- consumer/VideoAnalysisConsumer.java: onMessage 83起，asyncAnalyze 141，预算157，重试168，失败主题188；blob 1cd4fd1adeb46e09202308f5ea0a395bf2c127d6
+- service/AiService.java: asyncAnalyze 79，resolveContext 144，reuseContentContext 194，buildContext 216，persistResult 396；blob f8c5d1860a66f27536843b4f6ff7534887c30cdc
+- service/AgentLoopService.java: run 75，runWithinBudget 89，循环138，校验149，saveResult150；blob 43bebfd5388c1b30247b3e278a1ff6800e17fe13
+
+Evidence level: SOURCE_VERIFIED, runtime correlation NOT_RUN in this round. This supplement supersedes blank hypothesis fields only for the specific verified paths; other architecture hypotheses remain unverified.
