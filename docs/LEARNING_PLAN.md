@@ -857,3 +857,7 @@ Status: IN_PROGRESS. Completed items are checked only after their files are upda
 ### Completion criteria
 
 Each cleanup is documentation-only, independently reviewable, and committed to the learning branch. Check for contradictory instructions after consolidation; preserve historical Gate records and avoid modifying business code. Mark each checkbox complete only after verifying the corresponding file content and commit.
+
+
+## G02-M1-SOURCE-20261215 — D02 progress
+M1 teaching and source practice 6/6 complete. Next: trace client progress/final delivery, execute real request and correlate runtime logs/debugger, then formal oral. G02 requires no new feature or benchmark; GATES.md remains authoritative. No business code or resume claim added.
