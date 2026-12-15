@@ -362,3 +362,18 @@ Evidence: verified path / commit / oral record
 ```
 
 Review unresolved gaps at the three-day review; only mark RESOLVED when the required explanation, code/test evidence and retest standard are actually met. Never treat a classroom comprehension check as a formal Gate oral defense.
+
+
+# G02-M1-SOURCE-20261215 — Review ledger
+
+All entries NORMAL / NEEDS_REVIEW / ORAL_PENDING; classroom retest PASS, formal oral NOT_TESTED. Review before G02 oral; no RESOLVED claims. Source evidence: M1 section 12; original answers and summaries: DAILY_LOG.
+
+| ID | Observed gap / cause | Remediation and retest | QA |
+|---|---|---|---|
+| DEBT-002 | MQ send vs consume, activeKey cleanup (concept) | distinguish acceptance, delivery, completion and TTL; classroom pass | QA-002/003 |
+| DEBT-003 | lock-before-count and classification vs retry decision (source mapping) | trace acquired/attempt/permanent; classroom pass | QA-004/005 |
+| DEBT-004 | checkpoint hit still needs persistence (concept) | trace saveResult/loadResult/persistResult; classroom pass | QA-006/010 |
+| DEBT-005 | reuse order and double check (concept/source mapping) | mediaId/contentHash, lock timeout hit vs miss; classroom pass | QA-007 |
+| DEBT-006 | budget exception incorrectly sent to MQ (source mapping) | compare catch branches and normal return; classroom pass | QA-008/009 |
+
+Resolution requires formal explanation and applicable practical evidence. Exact historical retest dates not fully verified; archive date 2026-12-15. Client delivery and budget internals not yet verified, not automatically debt.
