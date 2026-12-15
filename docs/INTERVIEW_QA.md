@@ -416,3 +416,22 @@ Related Debt: DEBT-XXX / NONE
 ```
 
 Mastery L3 requires actual project-code mapping and use; L4 requires personally implemented/tested/measured work with defensible trade-offs. Preserve original answer and oral history. Do not infer mastery from classroom checks or a generated model answer.
+
+
+# G02-M1-SOURCE-20261215 — M1/G02 question bank
+
+All entries: M1, DOVideo-AI, TAUGHT, L2, ORAL_PENDING; classroom retest PASS, formal oral NOT_TESTED. Review before G02 oral. Source file paths and blob SHA: M1 note section 12. No personal implementation or metric claim.
+
+| ID | Question | Reference answer | Debt |
+|---|---|---|---|
+| QA-002 | HTTP 202 vs 200 and async boundary? | 202 accepted, not completed; result checkpoint hit 200; MQ separates request and execution. | DEBT-002 |
+| QA-003 | Why SETNX and activeKey cleanup? | Prevent duplicate active submissions; delete on quota/send failure; retain during retry; TTL not proof of health. | DEBT-002 |
+| QA-004 | Why lock before increment? | Avoid counting contention as execution entry; attempts not broker deliveries. | DEBT-003 |
+| QA-005 | Who decides retry? | AiService records failure; Consumer checks classification, acquired, attempt > 0 and upper bound; MQ handles thrown retry exception. | DEBT-003 |
+| QA-006 | Why persist on checkpoint hit? | Recover DB summary and invalidate cache without repeating computation. | DEBT-004 |
+| QA-007 | Why two reuse levels and recheck after wait? | mediaId then contentHash; recheck both regardless of lock acquisition; build only with lock and no hit. | DEBT-005 |
+| QA-008 | Why time budget and round limit? | Different dimensions; Scope auto-close; deadline internals not verified. | DEBT-006 |
+| QA-009 | Why business failure can coexist with consumption success? | Budget exception handled and normal return if cleanup succeeds; no ordinary automatic retry. | DEBT-006 |
+| QA-010 | Why update DB then invalidate cache? | Setter modifies object; mapper persists; invalidation reduces stale list reads, not strong consistency. | DEBT-004 |
+
+Answer history: DAILY_LOG archive with same marker. Earlier summary counters are legacy placeholders; this is the incremental question bank.
