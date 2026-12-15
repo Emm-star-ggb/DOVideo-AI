@@ -34,3 +34,7 @@ For every teaching module, follow this sequence:
 10. Conduct closed-book Gate oral defense only when the required evidence is ready.
 
 If teaching is incomplete, label the note `PARTIAL`. Never skip the archive steps merely because the session moves to a new conversation.
+
+
+## G02-M1-SOURCE-20261215
+M1 教学及独立源码练习6/6完成，见讲义第12节。运行日志关联、客户端结果链、正式口试待完成。非Gate PASS。
