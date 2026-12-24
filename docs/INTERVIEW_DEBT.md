@@ -377,3 +377,12 @@ All entries NORMAL / NEEDS_REVIEW / ORAL_PENDING; classroom retest PASS, formal 
 | DEBT-006 | budget exception incorrectly sent to MQ (source mapping) | compare catch branches and normal return; classroom pass | QA-008/009 |
 
 Resolution requires formal explanation and applicable practical evidence. Exact historical retest dates not fully verified; archive date 2026-12-15. Client delivery and budget internals not yet verified, not automatically debt.
+
+
+## G02-CLOSEOUT-20261224
+| ID | Gap | Remediation / retest | Status |
+|---|---|---|---|
+| DEBT-007 | produces vs actual send | 07-A retest 10/10/9 PASS | NEEDS_REVIEW / ORAL_PENDING |
+| DEBT-008 | Pub/Sub reliability and recovery | retest 10/10/9 PASS; recovery does not prevent event loss | NEEDS_REVIEW / ORAL_PENDING |
+| DEBT-009 | MQ redelivery vs user submission, lock vs atomic idempotency | initial 8/9/8, first retest 7/8/8, final 10/10/9 PASS; unique index preexists | NEEDS_REVIEW / ORAL_PENDING |
+No RESOLVED claim; formal oral and applicable evidence pending.
