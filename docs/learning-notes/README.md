@@ -38,3 +38,7 @@ If teaching is incomplete, label the note `PARTIAL`. Never skip the archive step
 
 ## G02-M1-SOURCE-20261215
 M1 教学及独立源码练习6/6完成，见讲义第12节。运行日志关联、客户端结果链、正式口试待完成。非Gate PASS。
+
+
+## G02-CLOSEOUT-20261224
+M1 讲义新增客户端事件机制与面试收尾章节；教学收尾完成，真实运行关联与正式口试待完成。V3 取代常规逐方法练习要求，正式证据不变。
