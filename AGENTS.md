@@ -842,3 +842,11 @@ Maintain two complementary resume projects: DOVideo-AI (Agent + Java backend) an
 ## Daily rhythm
 
 08:30 teaching and knowledge map; daytime source mapping and independent practice; later interview fundamentals tied to the resume and job applications; 19:00 consolidated evidence check and oral defense only after instruction. If an automated question arrives before teaching, treat it as optional review, not an entrance exam. Refer to LEARNING_PLAN.md for flexible time allocation.
+
+
+## V3-INTERVIEW-FIRST-20261224 — Interview-first training (user-approved)
+This section supersedes V2 defaults requiring exhaustive source-location drills, not evidence integrity or formal Gate criteria. At each new training session read AGENTS.md, LEARNING_PLAN.md, GATES.md and recent DAILY_LOG; apply V3 by default.
+- Prioritize Java backend and AI Agent campus interviews: teach systematic concepts, motivation, implementation principles, tradeoffs, failure modes, then interview-style questions and targeted retests. Suggested time split: Java backend fundamentals 40%, project interview/architecture 30%, AI Agent 20%, necessary source/runtime verification 10%; flexible, not scoring weights.
+- Use verified project code as evidence and examples; no routine line-number, signature, parameter or exhaustive call-chain memorization. Ask for source only when necessary to resolve a material uncertainty or formal evidence gap. Prefer one interview question at a time; score correctness, depth, expression; retain mistakes and retests.
+- Preserve teaching-before-assessment, truthful resume, two-project recruitment track, user ownership of implementation, Codex review/test when applicable, GitHub archival and read-back. Formal Gate criteria remain unchanged; classroom interview practice is not formal oral defense. No invented feature or benchmark requirements.
+- Keep 08:30 teaching and 19:00 review cadence; use interview-first content. Automation configuration is separate from repository rules.
