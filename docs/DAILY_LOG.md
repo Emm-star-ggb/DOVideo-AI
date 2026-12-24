@@ -2458,3 +2458,15 @@ Prior classroom records (summary): SSE comprehension 9/10/9 PASS; 07-A initial 7
 Interview question: Why Redis Pub/Sub alongside RocketMQ, reliability limits, recovery after missed completion event?
 User answer (verbatim): 仅使用RecketMQ无法实现向客户端传递任务执行情况，无法使用户得知执行进度和执行情况，而且Redis Pub/Sub可以做到跨实例分发事件，避免任务执行的实例不拥有Sse而无法传递的情况。Redis Pub/Sub 存在哪些可靠性问题？不知道。客户端错过了任务完成事件，系统会通过对checkpoint进行检测来判断，如果有结果那就返回结果，若无结果则返回任务执行阶段。
 Score 8/7/9; NEEDS_REVIEW, retest pending. Correct cross-instance distribution and checkpoint recovery; RocketMQ can carry status messages, separation is design choice. Pub/Sub at-most-once, no persistence/ack/retry/replay; reconnect queries current status including result, stage and active marker, sends initial event. No runtime evidence or formal oral claimed. Next: targeted interview retest, remaining consolidated topic, runtime verification and formal Gate oral.
+
+
+## G02-CLOSEOUT-20261224
+Archive commits (readback): [{"path":"docs/learning-notes/M1-系统架构基础.md","commit":"9b85664511accb5ffc889c299a8614c8200ba548","verified":true},{"path":"docs/learning-notes/README.md","commit":"440c44bb865e632dc850bb2f4e2ba96ff1f06b95","verified":true},{"path":"docs/INTERVIEW_QA.md","commit":"39298e4c85aba76576e9145319469f18c3d57562","verified":true},{"path":"docs/INTERVIEW_DEBT.md","commit":"ed24abc56934a055a40f8e537d012c0de7440b04","verified":true},{"path":"docs/LEARNING_PLAN.md","commit":"f04cc7e7b8f2d46ac1099e3b0d8132ad5b74300f","verified":true}]
+Pub/Sub retest verbatim: 因为**Redis Pub/Sub**不支持消息持久化、消费确认和失败重试，可能会丢失业务消息。为了防止通知过程中出现消息丢失，因此借助Checkpoint保存分析结果，同时建立主动查询机制，在客户端重新建立SSE连接时，服务端主动查询当前任务状态并发送初始事件，从而恢复结果。
+PASS 10/10/9; recovery not prevention of notification loss.
+MQ initial verbatim: 可能会出现已经执行过的消息再次投递，用户多次点击提交，在消息任务处理失败进入重试时用户那边再次提交任务和在处理同一视频但不同分析目标情况下重复执行上下文分析。对每个消息任务记录执行情况，已经完成的任务会获得CompeledKey标识，有该标识的任务无法投递；在提交任务时，利用sentIFAbsent保证只有的未提交过的任务才可以进行提交；采用分布式锁，在执行时确保同一时间相同任务只有一条可以执行；对于同一视频但不同分析目标的任务，会在获取上下文分析锁前后进行Checkpoint检测，来保证相同视频任务的上下文分析只执行一次。仅使用分布式锁，不能彻底解决重复消费问题，就像我上面说到的最后一种情况：对于同一视频但不同分析目标的任务，如果仅使用分布式锁，那还是会先后重复执行上下文分析。
+8/9/8; distinguish request/consume/computation; completedKey does not prevent broker delivery.
+First retest verbatim: 服务恢复后可能会发生任务已经执行完成，但由于消费确认失败而导致用户以为任务执行失败，从而重新进行任务投递造成消息重复投递。分别从请求层、消费层和任务层来说，对于请求层应该确认任务的唯一标识同时拒绝已提交任务进行投递，避免重复提交；对于消费层可以通过分布式锁、任务完成标识和结果Checkpoint来保证已被执行的任务被重复执行；对于业务层，针对具体业务来建立对于机制。
+7/8/8; automatic MQ redelivery independent of user; atomicity gap.
+Final retest verbatim: 因为消费确认失败，系统会进行重新投递，仅使用分布式锁在锁释放后重复投递的消息仍会执行。将插入**MySQL 唯一索引**加入事务中，使确认唯一标识和事务执行成功成为一个原子操作。
+PASS 10/10/9; insert record constrained by existing unique index, not index creation. Generic solution, not project implementation. Selection follow-up taught, not separately tested. Target closeout 2026-12-25 conditional. Runtime NOT_RUN, formal oral NOT_TESTED, no Gate change.
