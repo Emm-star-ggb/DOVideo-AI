@@ -861,3 +861,8 @@ Each cleanup is documentation-only, independently reviewable, and committed to t
 
 ## G02-M1-SOURCE-20261215 — D02 progress
 M1 teaching and source practice 6/6 complete. Next: trace client progress/final delivery, execute real request and correlate runtime logs/debugger, then formal oral. G02 requires no new feature or benchmark; GATES.md remains authoritative. No business code or resume claim added.
+
+
+## V3-INTERVIEW-FIRST-20261224 — Active learning plan
+V3 interview-first replaces granular V2 source-drill defaults. Suggested allocation: Java backend fundamentals 40%, project interview and architecture 30%, AI Agent engineering 20%, essential source/runtime evidence 10%. Flexible based on interview gaps. Teach concept → principle → project example → tradeoff/failure → interview question → targeted remediation/retest → concise archive. Prioritize Java/JVM/concurrency, Spring, MySQL, Redis, MQ, networking, Agent architecture and project expression. No routine code copying or line-number recall. Keep two resume projects and parallel applications.
+G02: 07-A classroom PASS (initial 7/8/9, retest 10/10/9). Merge remaining 07-B/C/D drills into interview topic Redis Pub/Sub, SSE, status recovery and reconnect; verified source mapping remains evidence, not a memorization task. Complete real request and runtime correlation, archive evidence, then formal closed-book defense per GATES.md. Do not mark PASS early. No new business feature required. Daily 08:30 teaching, 19:00 review; repository policy does not itself edit scheduled tasks.
