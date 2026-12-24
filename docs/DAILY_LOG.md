@@ -2450,3 +2450,11 @@ Evaluation: PASS 9/10/9; classification already false, remaining conditions acqu
 - Learning plan: 95df5f26be9246ab212376fef8000ef4411e76c3
 - Related QA-002–010; DEBT-002–006. No MASTERED/RESOLVED claim.
 - G02 A source mapping complete; B execute traced flow and correlate runtime logs/debugger NOT_RUN in this round; C N/A per GATES; D formal oral NOT_TESTED. Client progress/final delivery path pending. No business code changes or new benchmark. GATES status unchanged.
+
+
+## V3-INTERVIEW-FIRST-20261224 — Training adjustment and interview record
+User prioritizes interviews and requests fewer code-related questions. V3 rules and plan committed and read-back verified: AGENTS.md 0e493b88a1a0170472b00933af94c70352ada033; LEARNING_PLAN.md 5596838f3bd6849bc29eccb28e3a5dc5c00b56d9. No business code or Gate change. Scheduled task configuration not changed.
+Prior classroom records (summary): SSE comprehension 9/10/9 PASS; 07-A initial 7/8/9, missed produces; retest 10/10/9 PASS, distinguishes media type declaration from SseEmitter.send and JSON vs SSE lifecycle.
+Interview question: Why Redis Pub/Sub alongside RocketMQ, reliability limits, recovery after missed completion event?
+User answer (verbatim): 仅使用RecketMQ无法实现向客户端传递任务执行情况，无法使用户得知执行进度和执行情况，而且Redis Pub/Sub可以做到跨实例分发事件，避免任务执行的实例不拥有Sse而无法传递的情况。Redis Pub/Sub 存在哪些可靠性问题？不知道。客户端错过了任务完成事件，系统会通过对checkpoint进行检测来判断，如果有结果那就返回结果，若无结果则返回任务执行阶段。
+Score 8/7/9; NEEDS_REVIEW, retest pending. Correct cross-instance distribution and checkpoint recovery; RocketMQ can carry status messages, separation is design choice. Pub/Sub at-most-once, no persistence/ack/retry/replay; reconnect queries current status including result, stage and active marker, sends initial event. No runtime evidence or formal oral claimed. Next: targeted interview retest, remaining consolidated topic, runtime verification and formal Gate oral.
