@@ -435,3 +435,13 @@ All entries: M1, DOVideo-AI, TAUGHT, L2, ORAL_PENDING; classroom retest PASS, fo
 | QA-010 | Why update DB then invalidate cache? | Setter modifies object; mapper persists; invalidation reduces stale list reads, not strong consistency. | DEBT-004 |
 
 Answer history: DAILY_LOG archive with same marker. Earlier summary counters are legacy placeholders; this is the incremental question bank.
+
+
+## G02-CLOSEOUT-20261224
+TAUGHT / L2 / ORAL_PENDING; classroom retests PASS, not formal oral.
+| ID | Question | Reference answer | Debt |
+|---|---|---|---|
+| QA-011 | SSE media type and lifecycle? | produces declares text/event-stream; emitter sends; cleanup on terminal/error/timeout. | DEBT-007 |
+| QA-012 | Why Pub/Sub and SSE alongside MQ? | cross-instance lightweight broadcast, local SSE, independent checkpoint recovery; alternatives Streams/MQ/Kafka/polling; no author-intent or performance claim. | DEBT-008 |
+| QA-013 | Why can MQ redeliver? | send/consume acknowledgement or progress failure; no user resubmit needed. | DEBT-009 |
+| QA-014 | Why lock not idempotency? | sequential duplicate after unlock; completion state/checkpoint; generic unique business record + DB update in same transaction. | DEBT-009 |
