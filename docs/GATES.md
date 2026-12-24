@@ -392,7 +392,7 @@ Prior intermittent AI failures and OCR/report quality issues deferred; no perfor
 Status:
 
 ```text
-NOT_STARTED
+ORAL_PENDING
 ```
 
 Logical Day:
@@ -409,25 +409,31 @@ Prove that the user traced a real request through source code rather than repeat
 
 Must identify verified code locations for:
 
-- [ ] request entry;
-- [ ] main service path;
-- [ ] async boundary if present;
-- [ ] producer/consumer if present;
-- [ ] processing path;
-- [ ] result/persistence path.
+- [x] request entry;
+- [x] main service path;
+- [x] async boundary if present;
+- [x] producer/consumer if present;
+- [x] processing path;
+- [x] result/persistence path.
 
 Record:
 
 ```text
-File:
-Class:
-Method:
+File/Class/Method (server/src/main/java/com/example/server/):
+controller/AnalysisController.java — AnalysisController.aiAnalyze
+service/AnalysisDispatchService.java — AnalysisDispatchService.submit (MQ send)
+consumer/VideoAnalysisConsumer.java — VideoAnalysisConsumer.onMessage (async consumer)
+service/AiService.java — AiService.asyncAnalyze / resolveContext / persistResult
+service/AgentLoopService.java — AgentLoopService.run
+See M1 note section 12 for verified source locations and blob SHAs.
 ```
 
 ## Evidence B
 
-- [ ] execute the traced flow;
-- [ ] correlate logs/debugger/breakpoints with the documented flow.
+- [x] execute the traced flow;
+- [x] correlate logs/debugger/breakpoints with the documented flow.
+
+Runtime evidence: docs/DAILY_LOG.md G02-RUNTIME-20261225, commit d2672c5b8c362f8b4cb5ec7b8d7a5bf3ef8ca70b. User-provided logs and screenshots; local HEAD not captured, checkpoint storage and DB not directly queried.
 
 ## Evidence C
 
